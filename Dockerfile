@@ -6,7 +6,7 @@
 FROM docker.io/library/bash:5.3.20@sha256:7735d3c2e575aa30afc281d80934d6ad89e55920de2d70094c8a6d92197f11d4 AS yq
 SHELL ["/usr/local/bin/bash", "-u", "-e", "-c"]
 ARG TARGETARCH
-RUN wget -q "https://github.com/mikefarah/yq/releases/download/v4.54.3/yq_linux_$TARGETARCH.tar.gz" --output-document=- | \
+RUN wget -q "https://github.com/mikefarah/yq/releases/download/v4.55.1/yq_linux_$TARGETARCH.tar.gz" --output-document=- | \
 	tar --gz --extract --to-stdout "./yq_linux_$TARGETARCH" > /usr/local/bin/yq && chmod 555 /usr/local/bin/yq
 
 FROM docker.io/library/bash:5.3.20@sha256:7735d3c2e575aa30afc281d80934d6ad89e55920de2d70094c8a6d92197f11d4 AS kustomize
